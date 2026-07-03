@@ -1,0 +1,50 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-paper text-ink font-body antialiased;
+}
+
+h1, h2, h3, h4 {
+  @apply font-display;
+}
+
+::selection {
+  background: #FF6B45;
+  color: #F5F7F4;
+}
+
+:focus-visible {
+  outline: 2px solid #FF6B45;
+  outline-offset: 3px;
+}
+
+/* Signature: the "journey line" -- a dashed path motif that ties the
+   patient's route from rural areas to the clinic across the site. */
+.journey-line {
+  stroke: #1F6F5C;
+  stroke-width: 2;
+  stroke-dasharray: 6 6;
+  fill: none;
+}
+
+.journey-line.animated {
+  animation: dashmove 1.2s linear infinite;
+}
+
+.eyebrow {
+  @apply font-mono text-xs tracking-[0.18em] uppercase text-primary;
+}
